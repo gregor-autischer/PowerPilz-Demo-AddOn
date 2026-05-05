@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Fix: install integration to `/homeassistant/custom_components/` on modern Supervisor (HAOS / Supervised). The previous version wrote to `/config/`, which is no longer the HA config mount in current Supervisor versions, causing the integration to silently never appear in *Add Integration*.
+
 ## 0.2.0
 
 - Backfill now also imports hourly mean/min/max statistics for every power sensor and SOC, so the PowerPilz Graph Card shows the full 24 h history right after install.

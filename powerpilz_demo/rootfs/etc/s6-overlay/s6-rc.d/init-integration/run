@@ -1,18 +1,34 @@
 #!/usr/bin/with-contenv bashio
 # ==============================================================================
 # PowerPilz Demo Integration Installer
-# Copies the bundled custom integration to the Home Assistant config directory.
+# Copies the bundled custom integration into the Home Assistant config dir.
+#
+# Modern Supervisor mounts the HA config dir at /homeassistant. Older
+# versions (and some custom setups) still expose it at /config. We pick
+# whichever exists, preferring the modern path.
 # ==============================================================================
 
 declare SOURCE="/app/integration/custom_components/powerpilz_demo"
-declare TARGET="/config/custom_components/powerpilz_demo"
 
 if [ ! -d "${SOURCE}" ]; then
     bashio::log.warning "Integration source not found at ${SOURCE}, skipping."
     exit 0
 fi
 
-mkdir -p /config/custom_components
+declare HA_CONFIG=""
+if [ -d /homeassistant ]; then
+    HA_CONFIG="/homeassistant"
+elif [ -d /config ]; then
+    HA_CONFIG="/config"
+else
+    bashio::log.error "Neither /homeassistant nor /config is mounted. Add 'homeassistant_config:rw' to the add-on's map."
+    exit 1
+fi
+
+declare TARGET="${HA_CONFIG}/custom_components/powerpilz_demo"
+
+bashio::log.info "Using HA config directory: ${HA_CONFIG}"
+mkdir -p "${HA_CONFIG}/custom_components"
 
 if [ -f "${TARGET}/manifest.json" ] && [ -f "${SOURCE}/manifest.json" ]; then
     CURRENT_VERSION=$(bashio::jq "${TARGET}/manifest.json" '.version')
