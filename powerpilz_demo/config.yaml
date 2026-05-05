@@ -1,6 +1,6 @@
 name: "PowerPilz Demo"
 description: "Simulated entities for demoing the PowerPilz cards (energy flow, wallbox, schedule, timer, switch, graphs)."
-version: "0.2.2"
+version: "0.2.3"
 slug: "powerpilz_demo"
 init: false
 arch:

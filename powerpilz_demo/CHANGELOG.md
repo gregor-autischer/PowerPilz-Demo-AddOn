@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- Fix: auto-create Smart Schedule helper even when powerpilz_companion is installed but has no config entry yet (i.e. fresh install). Previously the demo skipped helper creation if companion's domain wasn't already in `hass.config.components`, which only happens after the first companion entry exists. Now it checks whether the integration is discoverable on disk via `async_get_integration`.
+
+
 ## 0.2.2
 
 - Capitalize all user-facing mode strings: wallbox modes (`Aus / Sofortladen / Überschuss`), heat modes (`Aus / An / Zeitschaltuhr`), and wallbox status (`Aus / Bereit / Lädt`). Existing persisted state with the old lowercase values is migrated automatically on load.

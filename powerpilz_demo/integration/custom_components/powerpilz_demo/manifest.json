@@ -1,7 +1,7 @@
 {
   "domain": "powerpilz_demo",
   "name": "PowerPilz Demo",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "codeowners": ["@gregor-autischer"],
   "config_flow": true,
   "dependencies": ["recorder"],

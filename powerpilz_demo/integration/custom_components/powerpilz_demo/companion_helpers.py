@@ -13,6 +13,7 @@ import logging
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
+from homeassistant.loader import IntegrationNotFound, async_get_integration
 
 from .const import VariantConfig
 
@@ -74,9 +75,14 @@ async def async_ensure_companion_helpers(
     if not variant.has_schedule:
         return None
 
-    if not hass.config_entries.async_entries(COMPANION_DOMAIN) and \
-            COMPANION_DOMAIN not in hass.config.components:
-        _LOGGER.info(
+    # Check if the companion integration is *discoverable* on disk —
+    # ``hass.config.components`` only contains *loaded* integrations,
+    # which happens lazily when their first config entry is created. The
+    # initial flow_init below will trigger that load itself.
+    try:
+        await async_get_integration(hass, COMPANION_DOMAIN)
+    except IntegrationNotFound:
+        _LOGGER.warning(
             "powerpilz_companion not installed — skipping Smart Schedule creation."
         )
         return None
