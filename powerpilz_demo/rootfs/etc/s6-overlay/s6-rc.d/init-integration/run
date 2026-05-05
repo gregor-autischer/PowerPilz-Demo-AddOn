@@ -1,0 +1,33 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# PowerPilz Demo Integration Installer
+# Copies the bundled custom integration to the Home Assistant config directory.
+# ==============================================================================
+
+declare SOURCE="/app/integration/custom_components/powerpilz_demo"
+declare TARGET="/config/custom_components/powerpilz_demo"
+
+if [ ! -d "${SOURCE}" ]; then
+    bashio::log.warning "Integration source not found at ${SOURCE}, skipping."
+    exit 0
+fi
+
+mkdir -p /config/custom_components
+
+if [ -f "${TARGET}/manifest.json" ] && [ -f "${SOURCE}/manifest.json" ]; then
+    CURRENT_VERSION=$(bashio::jq "${TARGET}/manifest.json" '.version')
+    SOURCE_VERSION=$(bashio::jq "${SOURCE}/manifest.json" '.version')
+
+    if [ "${CURRENT_VERSION}" = "${SOURCE_VERSION}" ]; then
+        bashio::log.info "powerpilz_demo integration v${CURRENT_VERSION} already installed."
+        exit 0
+    fi
+
+    bashio::log.info "Updating powerpilz_demo integration: v${CURRENT_VERSION} -> v${SOURCE_VERSION}"
+    rm -rf "${TARGET}"
+fi
+
+cp -r "${SOURCE}" "${TARGET}"
+
+bashio::log.info "powerpilz_demo integration installed to ${TARGET}"
+bashio::log.info "Restart Home Assistant to pick up the integration, then add it via Settings -> Devices & Services."

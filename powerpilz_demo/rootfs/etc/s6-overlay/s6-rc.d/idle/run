@@ -1,0 +1,8 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# Idle service. The add-on's only real job is the oneshot init-integration step;
+# this longruns service exists so the container does not exit immediately and
+# the user can see "running" / view logs in the Supervisor UI.
+# ==============================================================================
+bashio::log.info "powerpilz_demo: integration deployed; idling."
+exec sleep infinity

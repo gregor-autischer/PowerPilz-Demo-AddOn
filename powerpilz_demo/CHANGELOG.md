@@ -1,0 +1,15 @@
+# Changelog
+
+## 0.2.0
+
+- Backfill now also imports hourly mean/min/max statistics for every power sensor and SOC, so the PowerPilz Graph Card shows the full 24 h history right after install.
+- Statistics metadata now carries the proper `unit_of_measurement` (kWh / W / %) and the `mean_type` field required from HA 2026.11.
+- Auto-creates four PowerPilz Companion helpers on first setup (Smart Schedule + Smart Timer per variant) so the bundled dashboards' Schedule and Timer cards work without manual setup.
+- Bundled dashboards (`examples/dashboard_variant_*.yaml`) extended with Schedule and Timer cards.
+
+## 0.1.0
+
+- Initial release.
+- Two demo variants (Standardhaus, Großes Haus) with full energy-flow simulation.
+- 24 h statistics backfill on first install.
+- Live-reactive wallbox modes, heating element, heat pump, base load, cloudiness.

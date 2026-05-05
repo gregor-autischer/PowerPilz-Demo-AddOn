@@ -1,0 +1,12 @@
+{
+  "domain": "powerpilz_demo",
+  "name": "PowerPilz Demo",
+  "version": "0.2.0",
+  "codeowners": ["@gregor-autischer"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/gregor-autischer/PowerPilz-Demo-AddOn",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "requirements": []
+}

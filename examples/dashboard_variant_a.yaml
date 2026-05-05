@@ -1,0 +1,169 @@
+# PowerPilz Demo dashboard — paste into Edit dashboard → ⋮ → Raw configuration editor.
+# Variant: A
+# Schedule card requires the auto-created powerpilz_companion helper.
+views:
+- title: Übersicht
+  path: uebersicht
+  icon: mdi:home-lightning-bolt
+  type: sections
+  sections:
+  - type: grid
+    cards:
+    - type: custom:power-pilz-energy-card
+      name: Energieflow Standardhaus
+      home_visible: true
+      solar_visible: true
+      grid_visible: true
+      grid_secondary_visible: false
+      battery_visible: true
+      battery_secondary_visible: false
+      battery_dual_alignment: center
+      home_auto_calculate: true
+      shared_trend_scale: false
+      trend_data_source: hybrid
+      decimals: 0
+      grid_options:
+        columns: 12
+        rows: 7
+      core_icon: mdi:home-lightning-bolt
+      core_icon_color: deep-purple
+      flow_color: deep-purple
+      grid_entity: sensor.demo_a_grid_power
+      grid_label: Netz
+      grid_trend: true
+      grid_trend_color: blue-grey
+      solar_entity: sensor.demo_a_solar_main_power
+      solar_label: PV (8 kWp)
+      solar_trend: true
+      solar_trend_color: amber
+      battery_entity: sensor.demo_a_battery_main_power
+      battery_percentage_entity: sensor.demo_a_battery_main_soc
+      battery_label: Akku
+      battery_trend: true
+      battery_trend_color: green
+      battery_low_alert: true
+      battery_low_threshold: 15
+      home_label: Haus
+      home_trend: true
+      home_sub_1_enabled: true
+      home_sub_1_entity: sensor.demo_a_wallbox_power
+      home_sub_1_label: Wallbox
+      home_sub_1_icon: mdi:ev-station
+      home_sub_2_enabled: true
+      home_sub_2_entity: sensor.demo_a_heat_power
+      home_sub_2_label: Heizstab
+      home_sub_2_icon: mdi:radiator
+  - type: grid
+    cards:
+    - type: custom:power-pilz-wallbox-card
+      name: Wallbox
+      power_entity: sensor.demo_a_wallbox_power
+      status_entity: sensor.demo_a_wallbox_status
+      mode_entity: select.demo_a_wallbox_mode
+      show_command_button: false
+      grid_options:
+        columns: 12
+        rows: 4
+  - type: grid
+    cards:
+    - type: custom:power-pilz-schedule-card
+      name: Plan Heizstab
+      entity: select.demo_a_heizstab_plan
+      grid_options:
+        columns: 12
+        rows: 4
+- title: Steuerung
+  path: steuerung
+  icon: mdi:tune
+  type: sections
+  sections:
+  - type: grid
+    cards:
+    - type: custom:power-pilz-switch-card
+      name: Heizstab
+      entity: select.demo_a_heat_mode
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: custom:power-pilz-switch-card
+      name: Wallbox-Modus
+      entity: select.demo_a_wallbox_mode
+      grid_options:
+        columns: 6
+        rows: 2
+  - type: grid
+    cards:
+    - type: tile
+      entity: number.demo_a_cloudiness
+      name: Bewölkung
+      icon: mdi:weather-cloudy
+      features:
+      - type: numeric-input
+        style: slider
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: number.demo_a_base_load
+      name: Grundverbrauch
+      icon: mdi:home-lightning-bolt-outline
+      features:
+      - type: numeric-input
+        style: slider
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: switch.demo_a_heat
+      icon: mdi:radiator
+      grid_options:
+        columns: 12
+        rows: 1
+- title: Verlauf
+  path: verlauf
+  icon: mdi:chart-line
+  type: sections
+  sections:
+  - type: grid
+    cards:
+    - type: custom:power-pilz-graph-card
+      name: Leistung 24h
+      legend_layout: row
+      timeframe_hours: 24
+      hover_enabled: true
+      fill_area_enabled: true
+      shared_trend_scale: true
+      trend_data_source: hybrid
+      entity_1: sensor.demo_a_house_consumption_power
+      entity_1_enabled: true
+      entity_1_name: Haus
+      entity_1_icon: mdi:home
+      entity_1_show_icon: true
+      entity_1_icon_color: green
+      entity_1_trend_color: green
+      entity_2: sensor.demo_a_solar_main_power
+      entity_2_enabled: true
+      entity_2_name: PV
+      entity_2_icon: mdi:weather-sunny
+      entity_2_show_icon: true
+      entity_2_icon_color: amber
+      entity_2_trend_color: amber
+      entity_3: sensor.demo_a_grid_power
+      entity_3_enabled: true
+      entity_3_name: Netz
+      entity_3_icon: mdi:transmission-tower
+      entity_3_show_icon: true
+      entity_3_icon_color: blue-grey
+      entity_3_trend_color: blue-grey
+      entity_4: sensor.demo_a_battery_main_power
+      entity_4_enabled: true
+      entity_4_name: Akku
+      entity_4_icon: mdi:battery
+      entity_4_show_icon: true
+      entity_4_icon_color: green
+      entity_4_trend_color: green
+      decimals: 0
+      line_thickness: 1.5
+      grid_options:
+        columns: 12
+        rows: 4

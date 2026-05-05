@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PowerPilz Demo",
+        "description": "Erstellt zwei simulierte Demo-Haushalte (Standardhaus und Großes Haus) mit realistischen Energiefluss-Daten, fertig für die PowerPilz-Karten. Klicke auf Senden, um fortzufahren."
+      }
+    },
+    "abort": {
+      "already_configured": "PowerPilz Demo ist bereits eingerichtet."
+    }
+  }
+}
