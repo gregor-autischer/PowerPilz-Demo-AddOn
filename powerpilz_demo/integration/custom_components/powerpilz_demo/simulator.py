@@ -22,10 +22,13 @@ from .const import (
     HEAT_MODE_OFF,
     HEAT_MODE_ON,
     HEAT_MODE_TIMER,
+    HEAT_MODES,
     VariantConfig,
     WALLBOX_MODE_BOOST,
     WALLBOX_MODE_OFF,
     WALLBOX_MODE_SURPLUS,
+    WALLBOX_MODES,
+    migrate_mode,
 )
 
 
@@ -183,8 +186,12 @@ class Simulator:
         if inp:
             self.inputs.cloudiness = float(inp.get("cloudiness", self.inputs.cloudiness))
             self.inputs.base_load_w = float(inp.get("base_load_w", self.inputs.base_load_w))
-            self.inputs.wallbox_mode = str(inp.get("wallbox_mode", self.inputs.wallbox_mode))
-            self.inputs.heat_mode = str(inp.get("heat_mode", self.inputs.heat_mode))
+            self.inputs.wallbox_mode = migrate_mode(
+                inp.get("wallbox_mode"), WALLBOX_MODES, self.inputs.wallbox_mode
+            )
+            self.inputs.heat_mode = migrate_mode(
+                inp.get("heat_mode"), HEAT_MODES, self.inputs.heat_mode
+            )
             self.inputs.heat_on = bool(inp.get("heat_on", self.inputs.heat_on))
 
     # --- Tick -----------------------------------------------------------------

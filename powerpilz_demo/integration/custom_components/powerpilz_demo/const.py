@@ -10,15 +10,34 @@ TICK_SECONDS = 5
 BACKFILL_HOURS = 24
 BACKFILL_TICK_SECONDS = 60
 
-WALLBOX_MODE_OFF = "aus"
-WALLBOX_MODE_BOOST = "sofortladen"
-WALLBOX_MODE_SURPLUS = "überschuss"
+WALLBOX_MODE_OFF = "Aus"
+WALLBOX_MODE_BOOST = "Sofortladen"
+WALLBOX_MODE_SURPLUS = "Überschuss"
 WALLBOX_MODES = [WALLBOX_MODE_OFF, WALLBOX_MODE_BOOST, WALLBOX_MODE_SURPLUS]
 
-HEAT_MODE_OFF = "aus"
-HEAT_MODE_ON = "an"
-HEAT_MODE_TIMER = "zeitschaltuhr"
+HEAT_MODE_OFF = "Aus"
+HEAT_MODE_ON = "An"
+HEAT_MODE_TIMER = "Zeitschaltuhr"
 HEAT_MODES = [HEAT_MODE_OFF, HEAT_MODE_ON, HEAT_MODE_TIMER]
+
+# Migration map for state restored from a pre-v0.2.2 store (lowercase keys).
+_LEGACY_MODE_MAP: dict[str, str] = {
+    "aus": WALLBOX_MODE_OFF,
+    "sofortladen": WALLBOX_MODE_BOOST,
+    "überschuss": WALLBOX_MODE_SURPLUS,
+    "an": HEAT_MODE_ON,
+    "zeitschaltuhr": HEAT_MODE_TIMER,
+}
+
+
+def migrate_mode(value: str | None, valid: list[str], fallback: str) -> str:
+    """Return ``value`` if it is in ``valid``, else map known legacy keys, else ``fallback``."""
+    if value in valid:
+        return value
+    mapped = _LEGACY_MODE_MAP.get((value or "").lower())
+    if mapped in valid:
+        return mapped
+    return fallback
 
 
 @dataclass(frozen=True)

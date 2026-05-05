@@ -242,7 +242,7 @@ class WallboxStatusSensor(DemoEntity, SensorEntity):
     """Human-readable charging status used by the wallbox card."""
 
     _PLATFORM = "sensor"
-    _attr_options = ["aus", "bereit", "lädt"]
+    _attr_options = ["Aus", "Bereit", "Lädt"]
     _attr_device_class = SensorDeviceClass.ENUM
 
     def __init__(self, coordinator: DemoCoordinator) -> None:
@@ -251,8 +251,8 @@ class WallboxStatusSensor(DemoEntity, SensorEntity):
     @property
     def native_value(self) -> str:
         sim = self.coordinator.simulator
-        if sim.inputs.wallbox_mode == "aus":
-            return "aus"
+        if sim.inputs.wallbox_mode == "Aus":
+            return "Aus"
         if sim.state.wallbox_power_w > 50:
-            return "lädt"
-        return "bereit"
+            return "Lädt"
+        return "Bereit"

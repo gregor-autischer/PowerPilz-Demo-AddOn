@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Capitalize all user-facing mode strings: wallbox modes (`Aus / Sofortladen / Überschuss`), heat modes (`Aus / An / Zeitschaltuhr`), and wallbox status (`Aus / Bereit / Lädt`). Existing persisted state with the old lowercase values is migrated automatically on load.
+
 ## 0.2.1
 
 - Fix: install integration to `/homeassistant/custom_components/` on modern Supervisor (HAOS / Supervised). The previous version wrote to `/config/`, which is no longer the HA config mount in current Supervisor versions, causing the integration to silently never appear in *Add Integration*.
